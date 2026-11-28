@@ -1,6 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libzstd-dev
+PKG_RELEASE:=2
 PKG_SRC:=zstd
 PKG_PATH:=feeds/packages/zstd
 
@@ -34,11 +35,8 @@ endef
 
 define Package/libzstd-dev/install
 	$(INSTALL_DIR) $(1)/usr/include $(1)/usr/lib $(1)/usr/lib/pkgconfig
-	cp $(PKG_INSTALL_DIR)/usr/include/zstd.h $(1)/usr/include/
-	cp $(PKG_INSTALL_DIR)/usr/include/zstd_errors.h $(1)/usr/include/
-	cp $(PKG_INSTALL_DIR)/usr/include/zdict.h $(1)/usr/include/
+	$(CP) $(PKG_INSTALL_DIR)/usr/include/*.h $(1)/usr/include/
 	cp $(PKG_INSTALL_DIR)/usr/lib/pkgconfig/libzstd.pc $(1)/usr/lib/pkgconfig/
-	ln -s libzstd.so.1 $(1)/usr/lib/libzstd.so
 endef
 
 define Package/libzstd-dev-static-libraries/install

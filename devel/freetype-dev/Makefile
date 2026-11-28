@@ -1,6 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=freetype-dev
+PKG_RELEASE:=2
 PKG_SRC:=freetype
 PKG_PATH:=feeds/packages/freetype
 
@@ -20,7 +21,7 @@ define Package/freetype-dev-static-libraries
   CATEGORY:=Development
   SUBMENU:=Development headers
   TITLE:=freetype static libraries
-  DEPENDS:=+libubus
+  DEPENDS:=+freetype-dev
 endef
 
 define Build/Prepare

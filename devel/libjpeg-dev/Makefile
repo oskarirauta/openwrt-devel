@@ -1,6 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libjpeg-dev
+PKG_RELEASE:=2
 PKG_SRC:=libjpeg-turbo
 PKG_PATH:=feeds/packages/libjpeg-turbo
 
@@ -34,10 +35,7 @@ endef
 
 define Package/libjpeg-dev/install
 	$(INSTALL_DIR) $(1)/usr/include $(1)/usr/lib/pkgconfig
-	cp $(PKG_INSTALL_DIR)/usr/include/jconfig.h $(1)/usr/include/
-	cp $(PKG_INSTALL_DIR)/usr/include/jerror.h $(1)/usr/include/
-	cp $(PKG_INSTALL_DIR)/usr/include/jmorecfg.h $(1)/usr/include/
-	cp $(PKG_INSTALL_DIR)/usr/include/jpeglib.h $(1)/usr/include/
+	$(CP) $(PKG_INSTALL_DIR)/usr/include/*.h $(1)/usr/include/
 	cp $(PKG_INSTALL_DIR)/usr/lib/pkgconfig/libjpeg.pc $(1)/usr/lib/pkgconfig/
 endef
 

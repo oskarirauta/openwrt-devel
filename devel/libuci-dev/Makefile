@@ -3,6 +3,7 @@ include $(TOPDIR)/rules.mk
 PKG_SRC:=uci
 PKG_PATH:=system/uci
 PKG_NAME:=libuci-dev
+PKG_RELEASE:=2
 
 PKG_BUILD_DEPENDS:=uci ubox
 
@@ -12,6 +13,7 @@ include $(INCLUDE_DIR)/package.mk
 PKG_SRC_DIR:=$(BUILD_DIR)/$(PKG_SRC)$(if $(PKG_VERSION),-$(PKG_VERSION))
 PKG_SRC_INSTALL_DIR:=$(PKG_SRC_DIR)/ipkg-install
 PKG_INSTALL_DIR:=$(PKG_SRC_DIR)/ipkg-install
+LIBUCI_SONAME:=$(shell readlink "$(PKG_INSTALL_DIR)/usr/lib/libuci.so")
 
 define Package/libuci-dev
   SECTION:=Devel
@@ -26,7 +28,7 @@ define Package/libuci-dev-static-libraries
   CATEGORY:=Development
   SUBMENU:=Development headers
   TITLE:=libuci static libraries
-  DEPENDS:=+libuci +libubox
+  DEPENDS:=+libuci-dev
 endef
 
 define Build/Prepare
@@ -39,8 +41,9 @@ define Build/Compile
 endef
 
 define Package/libuci-dev/install
-	$(INSTALL_DIR) $(1)/usr/include
+	$(INSTALL_DIR) $(1)/usr/include $(1)/lib
 	cp -r $(PKG_INSTALL_DIR)/usr/include/** $(1)/usr/include
+	ln -s $(LIBUCI_SONAME) $(1)/lib/libuci.so
 endef
 
 define Package/libuci-dev-static-libraries/install

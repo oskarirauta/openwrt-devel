@@ -2,6 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_SRC:=libubox
 PKG_PATH:=libs/libubox
+PKG_RELEASE:=2
 
 PKG_BUILD_DEPENDS:=ubox
 
@@ -21,7 +22,7 @@ define Package/libubox-dev-static-libraries
   CATEGORY:=Development
   SUBMENU:=Development headers
   TITLE:=libubox static libraries
-  DEPENDS:=+libubox +libjson-script +libblobmsg-json
+  DEPENDS:=+libubox-dev
 endef
 
 define Build/Prepare

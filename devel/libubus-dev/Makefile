@@ -3,6 +3,7 @@ include $(TOPDIR)/rules.mk
 PKG_SRC:=ubus
 PKG_PATH:=system/ubus
 PKG_NAME:=libubus-dev
+PKG_RELEASE:=2
 
 include ../header-package.mk
 include $(INCLUDE_DIR)/package.mk
@@ -20,7 +21,7 @@ define Package/libubus-dev-static-libraries
   CATEGORY:=Development
   SUBMENU:=Development headers
   TITLE:=libubus static libraries
-  DEPENDS:=+libubus
+  DEPENDS:=+libubus-dev
 endef
 
 define Build/Prepare
