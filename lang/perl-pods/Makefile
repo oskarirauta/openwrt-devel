@@ -1,6 +1,6 @@
 include $(TOPDIR)/rules.mk
 
-include ../../../packages/lang/perl/perlver.mk
+include $(TOPDIR)/package/feeds/packages/perl/perlver.mk
 
 PKG_NAME:=perl-pods
 PKG_VERSION:=$(PERL_VERSION)
