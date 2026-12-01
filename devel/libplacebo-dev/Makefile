@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libplacebo-dev
 PKG_VERSION:=7.360.1
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_BUILD_DEPENDS:=libplacebo
 
@@ -46,6 +46,9 @@ define Package/libplacebo-dev/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/include/libplacebo/shaders/*.h $(1)/usr/include/libplacebo/shaders/
 	$(CP) $(PKG_INSTALL_DIR)/usr/include/libplacebo/utils/*.h $(1)/usr/include/libplacebo/utils/
 	$(INSTALL_DATA) $(PKG_INSTALL_DIR)/usr/lib/pkgconfig/libplacebo.pc $(1)/usr/lib/pkgconfig/
+	@if grep -q pl_has_vulkan=0 $(1)/usr/lib/pkgconfig/libplacebo.pc; then \
+		sed -i /Requires.private:.*vulkan/d $(1)/usr/lib/pkgconfig/libplacebo.pc; \
+	fi
 endef
 
 define Package/libplacebo-dev-static-libraries/install
