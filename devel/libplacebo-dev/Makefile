@@ -1,8 +1,8 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libplacebo-dev
-PKG_VERSION:=7.360.1
-PKG_RELEASE:=2
+PKG_VERSION:=7.387.0
+PKG_RELEASE:=1
 
 PKG_BUILD_DEPENDS:=libplacebo
 
